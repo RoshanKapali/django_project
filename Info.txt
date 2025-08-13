@@ -1,0 +1,9 @@
+Sasto Gadgets(SG):
+- webapp where second hand electronic gadgets like phone, laptop, cameras, keyboards, monitor can be bought and sold. Placing bid option for certain gadgets are also available.
+
+Users:
+- Admin
+  - Manage every functions. Overview and implement CRUD function
+  - Manipulate users
+  - View transactions
+- Buyer/Seller with proper registration
