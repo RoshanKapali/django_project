@@ -1,0 +1,151 @@
+{% extends 'base/navbar.html' %}
+{% block title %} Home - Gadget Marketplace {% endblock title %}
+
+{% block content %}
+{% load static %}
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f5f5f5;
+    }
+    .logo {
+        font-size: 24px;
+        color: #ff9900;
+        font-weight: bold;
+    }
+
+    .page-content {
+        margin-top: 70px;
+        padding: 20px;
+    }
+
+    /* Hero Section */
+    .hero {
+        background: url("{% static 'images/home_banner.jpg' %}") no-repeat center center;
+        background-size: cover;
+        height: 400px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        text-align: center;
+        border-radius: 10px;
+        margin-bottom: 30px;
+        position: relative;
+    }
+
+    .hero::after {
+        content: '';
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background-color: rgba(0,0,0,0.4);
+        border-radius: 10px;
+    }
+
+    .hero h1 {
+        position: relative;
+        font-size: 48px;
+        z-index: 1;
+    }
+
+    .hero p {
+        position: relative;
+        font-size: 20px;
+        z-index: 1;
+    }
+
+    /* Product Grid */
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 20px;
+    }
+
+    .product-card {
+        background-color: white;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        transition: transform 0.2s;
+    }
+
+    .product-card:hover {
+        transform: scale(1.05);
+    }
+
+    .product-card img {
+        width: 100%;
+        border-radius: 8px;
+        height: 180px;
+        object-fit: cover;
+        margin-bottom: 10px;
+    }
+
+    .product-card h3 {
+        font-size: 18px;
+        margin: 5px 0;
+        color: #333;
+    }
+
+    .product-card p {
+        font-size: 16px;
+        color: #0d6efd;
+        font-weight: bold;
+    }
+
+    /* Footer */
+    .footer {
+        background-color: #232f3e;
+        color: white;
+        padding: 20px;
+        text-align: center;
+        margin-top: 30px;
+    }
+
+    .footer a {
+        color: #ff9900;
+        text-decoration: none;
+        margin: 0 10px;
+    }
+
+    .footer a:hover {
+        text-decoration: underline;
+    }
+</style>
+
+<div class="page-content">
+    <!-- Hero Section -->
+    <div class="hero">
+        <div>
+            <h1>Buy & Sell Second-Hand Gadgets</h1>
+            <p>Affordable electronics, right at your fingertips!</p>
+        </div>
+    </div>
+
+    <!-- Product Grid -->
+    <h2>Featured Products</h2>
+    <div class="product-grid">
+        {% for product in products %}
+            <div class="product-card">
+                {% load static %}
+                {% if product.image %}
+                    <img src="{% static product.image %}" alt="{{ product.name }}">
+                {% else %}
+                    <img src="{% static 'images/default_product.jpg' %}" alt="{{ product.name }}">
+                {% endif %}
+                <h3>{{ product.name }}</h3>
+                <p>${{ product.price }}</p>
+                <p>{{ product.description }}</p>
+            </div>
+        {% empty %}
+            <p>No products available at the moment.</p>
+        {% endfor %}
+    </div>
+
+    <!-- Footer -->
+    {% include 'base/footer.html' %}
+</div>
+{% endblock content %}

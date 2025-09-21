@@ -1,0 +1,214 @@
+{% comment %} {% extends 'base/navbar.html' %}
+{% block title %} Products - Gadget Marketplace {% endblock title %}
+
+{% block content %}
+{% load static %}
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f5f5f5;
+    }
+
+    .page-content {
+        margin-top: 70px;
+        padding: 20px;
+    }
+
+    /* Hero Section */
+    .hero {
+        background: url("{% static 'images/product_bg.jpg' %}") no-repeat center center;
+        background-size: cover;
+        height: 300px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        text-align: center;
+        border-radius: 10px;
+        margin-bottom: 30px;
+        position: relative;
+    }
+
+    .hero::after {
+        content: '';
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background-color: rgba(0,0,0,0.4);
+        border-radius: 10px;
+    }
+
+    .hero h1 {
+        position: relative;
+        font-size: 48px;
+        z-index: 1;
+    }
+
+    /* Category Section */
+    .category-section {
+        margin-bottom: 40px;
+    }
+
+    .category-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+
+    .category-header h2 {
+        margin: 0;
+        color: #0d6efd;
+    }
+
+    .add-btn {
+        padding: 8px 14px;
+        background-color: #0d6efd;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        transition: background-color 0.2s;
+        font-size: 14px;
+    }
+
+    .add-btn:hover {
+        background-color: #084298;
+    }
+
+    /* Product Grid */
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 20px;
+    }
+
+    .product-card {
+        background-color: white;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        transition: transform 0.2s;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .product-card:hover {
+        transform: scale(1.05);
+    }
+
+    .product-card img {
+        width: 100%;
+        border-radius: 8px;
+        height: 180px;
+        object-fit: cover;
+        margin-bottom: 10px;
+    }
+
+    .product-card h3 {
+        font-size: 18px;
+        margin: 5px 0;
+        color: #333;
+    }
+
+    .product-card p {
+        font-size: 16px;
+        color: #0d6efd;
+        font-weight: bold;
+    }
+
+    .product-actions {
+        margin-top: 10px;
+    }
+
+    .edit-btn, .delete-btn {
+        padding: 5px 10px;
+        font-size: 13px;
+        text-decoration: none;
+        border-radius: 5px;
+        margin-right: 5px;
+        transition: background-color 0.2s;
+    }
+
+    .edit-btn {
+        background-color: #ffc107;
+        color: black;
+    }
+    .edit-btn:hover {
+        background-color: #e0a800;
+    }
+
+    .delete-btn {
+        background-color: #dc3545;
+        color: white;
+    }
+    .delete-btn:hover {
+        background-color: #a71d2a;
+    }
+
+    /* Footer */
+    .footer {
+        background-color: #232f3e;
+        color: white;
+        padding: 20px;
+        text-align: center;
+        margin-top: 30px;
+    }
+
+    .footer a {
+        color: #ff9900;
+        text-decoration: none;
+        margin: 0 10px;
+    }
+
+    .footer a:hover {
+        text-decoration: underline;
+    }
+</style>
+
+<div class="page-content">
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>Explore Our Products</h1>
+    </div>
+
+    <!-- Product Categories -->
+    {% for category, products_in_category in products_by_category.items %}
+    <div class="category-section">
+        <div class="category-header">
+            <h2>{{ category|title }}</h2>
+            {% if user.is_staff %}
+                <a href="{% url 'product_create' %}" class="add-btn">+ Add Product</a>
+            {% endif %}
+        </div>
+        <div class="product-grid">
+            {% for product in products_in_category %}
+            <div class="product-card">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                {% else %}
+                    <img src="{% static 'images/default_product.jpg' %}" alt="{{ product.name }}">
+                {% endif %}
+                <h3>{{ product.name }}</h3>
+                <p>${{ product.price }}</p>
+                <p>{{ product.description }}</p>
+
+                {% if user.is_staff %}
+                <div class="product-actions">
+                    <a href="{% url 'product_update' product.pk %}" class="edit-btn">Edit</a>
+                    <a href="{% url 'product_delete' product.pk %}" class="delete-btn">Delete</a>
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+
+    <!-- Footer -->
+    {% include 'base/footer.html' %}
+</div>
+{% endblock content %} {% endcomment %}

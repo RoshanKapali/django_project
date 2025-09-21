@@ -1,4 +1,6 @@
 from django.contrib import admin
-from gadget.models import Login
+from gadget.models import Register, Product
+
 # Register your models here.
-admin.site.register(Login)
+admin.site.register(Register)
+admin.site.register(Product)

@@ -1,0 +1,61 @@
+{% extends 'base/navbar.html' %}
+{% block title %} Delete Product - Gadget Marketplace {% endblock title %}
+
+{% block content %}
+{% load static %}
+<style>
+    .delete-container {
+        max-width: 500px;
+        margin: 100px auto;
+        background: #fff;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+
+    .delete-container h2 {
+        margin-bottom: 20px;
+        color: #dc3545;
+    }
+
+    .delete-container p {
+        margin-bottom: 30px;
+    }
+
+    .delete-container .btn-danger {
+        background-color: #dc3545;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 6px;
+        color: white;
+        font-weight: bold;
+        transition: background-color 0.2s;
+    }
+
+    .delete-container .btn-danger:hover {
+        background-color: #a71d2a;
+    }
+
+    .delete-container .btn-secondary {
+        background-color: #6c757d;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 6px;
+        color: white;
+        margin-left: 10px;
+        text-decoration: none;
+    }
+</style>
+
+<div class="delete-container">
+    <h2>Delete Product</h2>
+    <p>Are you sure you want to delete <strong>"{{ product.name }}"</strong>?</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn-danger">Yes, Delete</button>
+        <a href="{% url 'product_list' %}" class="btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock content %}

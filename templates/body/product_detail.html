@@ -1,0 +1,97 @@
+{% extends 'base/navbar.html' %}
+{% block title %} {{ product.name }} - Gadget Marketplace {% endblock title %}
+
+{% block content %}
+{% load static %}
+<style>
+    .detail-container {
+        max-width: 1000px;
+        margin: 80px auto;
+        background: #fff;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        display: flex;
+        gap: 30px;
+    }
+
+    .detail-container img {
+        max-width: 400px;
+        width: 100%;
+        border-radius: 10px;
+        object-fit: cover;
+    }
+
+    .detail-info {
+        flex: 1;
+    }
+
+    .detail-info h2 {
+        margin-bottom: 15px;
+        color: #0d6efd;
+    }
+
+    .detail-info p {
+        font-size: 16px;
+        margin-bottom: 10px;
+    }
+
+    .price {
+        font-size: 20px;
+        font-weight: bold;
+        color: #28a745;
+        margin-bottom: 15px;
+    }
+
+    .actions {
+        margin-top: 20px;
+    }
+
+    .edit-btn, .delete-btn {
+        padding: 8px 14px;
+        font-size: 14px;
+        text-decoration: none;
+        border-radius: 5px;
+        margin-right: 5px;
+        transition: background-color 0.2s;
+    }
+
+    .edit-btn {
+        background-color: #ffc107;
+        color: black;
+    }
+    .edit-btn:hover {
+        background-color: #e0a800;
+    }
+
+    .delete-btn {
+        background-color: #dc3545;
+        color: white;
+    }
+    .delete-btn:hover {
+        background-color: #a71d2a;
+    }
+</style>
+
+<div class="detail-container">
+    {% if product.image %}
+        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+    {% else %}
+        <img src="{% static 'images/default_product.jpg' %}" alt="{{ product.name }}">
+    {% endif %}
+
+    <div class="detail-info">
+        <h2>{{ product.name }}</h2>
+        <p class="price">${{ product.price }}</p>
+        <p><strong>Category:</strong> {{ product.get_category_display }}</p>
+        <p>{{ product.description }}</p>
+
+        {% if user.is_staff %}
+        <div class="actions">
+            <a href="{% url 'product_update' product.pk %}" class="edit-btn">Edit</a>
+            <a href="{% url 'product_delete' product.pk %}" class="delete-btn">Delete</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock content %}

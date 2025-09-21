@@ -1,17 +1,70 @@
 {% extends 'base/navbar.html' %}
-{% block title %} Login Page {% endblock title %}
-{% block content %}  
-    <form method="POST">
-    {% csrf_token %}
-        <div>
-            <label for="username" class="form-label">Username</label>
-            <input type="text" class="form-control" id="username" name="username" placeholder="Enter username" required>
-        </div>
-        <div>
-            <label for="password" class="form-label">Password</label>
-            <input type="password" class="form-control" id="password" name="password" placeholder="Enter password" required>
-        </div>
-        <button type="submit" class="btn btn-primary">Login</button>
-    </form>
+{% block title %} Login | SG {% endblock title %}
 
+{% block content %}
+{% load static %}
+<style>
+  body {
+    background: url("{% static 'images/bg.jpg' %}") no-repeat center center fixed;
+    background-size: cover;
+    margin: 0;
+    padding: 0;
+  }
+
+  .page-wrap { 
+    padding-top: 90px; 
+  }
+
+  .center { 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    padding: 40px 0; 
+  }
+
+  .card { 
+    max-width: 400px; 
+    width: 100%; 
+    padding: 26px; 
+    border-radius: 10px; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12); 
+    background: #fff; 
+  }
+
+  .form-control { 
+    margin-bottom: 12px; 
+    border-radius: 8px; 
+    padding: 10px 12px; 
+  }
+
+  .btn-primary { 
+    width: 100%; 
+    padding: 10px; 
+    border-radius: 8px; 
+  }
+</style>
+
+
+<div class="page-wrap">
+  <div class="center">
+    <div class="card">
+      <h3 class="text-center mb-3">Login</h3>
+
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+
+      <form method="POST" novalidate>
+        {% csrf_token %}
+        <input class="form-control" type="text" name="username" placeholder="Username" required>
+        <input class="form-control" type="password" name="password" placeholder="Password" required>
+        <button class="btn btn-primary" type="submit">Login</button>
+      </form>
+
+      <p class="text-center mt-3">No account? <a href="{% url 'register' %}">Register</a></p>
+    </div>
+  </div>
+</div>
 {% endblock content %}
